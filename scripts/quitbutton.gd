@@ -16,5 +16,6 @@ func _on_mouse_exited() -> void:
 
 func _on_pressed() -> void:
 	fadein.trigger()
+	SystemSave.saveGame()
 	await get_tree().create_timer(1.0).timeout
 	get_tree().quit()

@@ -24,6 +24,7 @@ SoundVolumes="*uid://revt0lmkj8tg"
 ScreenShakeToggle="*uid://bbc452v3l5ybn"
 WindowModeVariable="*uid://dndv5kwgwjdpk"
 CurrentGameStatus="*uid://bk6fsif5y7l33"
+SystemSave="*uid://crdkc5tj0cry7"
 
 [display]
 

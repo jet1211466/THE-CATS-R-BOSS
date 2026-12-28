@@ -1,18 +1,14 @@
 extends Area2D
 const SPEED = 900.0
 var bosses = [bossGrumbleton, bossLemon, bossCupcake]
+@onready var b = [$bulletSprite, $bulletSprite2, $bulletSprite3, $bulletSprite4]
 var direction = Vector2.ZERO
 
 func _ready() -> void:
-	if CurrentGameStatus.currentGun == 1:
-		$bulletSprite2.visible = false
-		$bulletSprite3.visible = false
-	elif CurrentGameStatus.currentGun == 2:
-		$bulletSprite.visible = false
-		$bulletSprite3.visible = false
-	elif CurrentGameStatus.currentGun == 3:
-		$bulletSprite.visible = false
-		$bulletSprite2.visible = false
+	for sprite in b.size():
+		if sprite != CurrentGameStatus.currentGun - 1:
+			b[sprite].visible = false
+
 
 func _process(delta: float) -> void:
 	position += direction * SPEED * delta
@@ -25,6 +21,6 @@ func _on_body_entered(body: Node2D) -> void:
 			if CurrentGameStatus.currentGun != 4:
 				body.currentHealth -= 5
 			else:
-				body.currentHealth -= randi_range(50, 55)
+				body.currentHealth -= 60
 			body.hurt()
 			queue_free()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xg4uqb6sj170"]
 
 [ext_resource type="PackedScene" uid="uid://bu5qf7barbqx8" path="res://scenes/background.tscn" id="1_5mbse"]
+[ext_resource type="Script" uid="uid://dm6i02r8p1i0q" path="res://scripts/mainmenu.gd" id="1_xwyuh"]
 [ext_resource type="Texture2D" uid="uid://duo5r2a1nqb04" path="res://sprites/maxwelljaxwellidk.png" id="2_natt5"]
 [ext_resource type="Texture2D" uid="uid://35eea5d45fyq" path="res://sprites/catseat.png" id="2_r3g3c"]
 [ext_resource type="FontFile" uid="uid://cvp6f3tl7i1jt" path="res://fonts/HappyMonkey-Regular.ttf" id="2_s5g8n"]
@@ -42,6 +43,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_xwyuh")
 
 [node name="background" parent="." unique_id=610201537 instance=ExtResource("1_5mbse")]
 

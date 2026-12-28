@@ -5,7 +5,7 @@ func _ready() -> void:
 
 func mouseEntered():
 	var tween = create_tween()
-	tween.tween_property(self, "scale", Vector2(0.7, 0.7), 0.1).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", Vector2(0.65, 0.65), 0.1).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
 
 func mouseExited():

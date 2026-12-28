@@ -8,6 +8,7 @@ const SPEED = 300.0
 @onready var gunCooldown1 = $gunCooldown
 @onready var gunCooldown2 = $gunCooldown2
 @onready var gunCooldown3 = $gunCooldown3
+@onready var gunCooldown4 = $gunCooldown4
 @onready var camera = $"../camShake"
 @onready var shield = $shield
 var bullet = preload("res://scenes/bullet.tscn")
@@ -33,6 +34,10 @@ func _physics_process(_delta: float) -> void:
 			if gunCooldown3.is_stopped():
 				shootBullet3()
 				gunCooldown3.start()
+		elif CurrentGameStatus.currentGun == 4:
+			if gunCooldown4.is_stopped():
+				shootBullet4()
+				gunCooldown4.start()
 
 
 func processMovement() -> void:
@@ -81,6 +86,14 @@ func shootBullet3():
 		newBullet.direction = global_position.direction_to(currentBoss.global_position)
 		get_tree().current_scene.add_child(newBullet)
 
+func shootBullet4():
+	var currentBoss = get_tree().get_first_node_in_group("boss")
+	floppaSound.play()
+	if currentBoss:
+		var newBullet = bullet.instantiate()
+		newBullet.global_position = global_position
+		newBullet.direction = global_position.direction_to(currentBoss.global_position)
+		get_tree().current_scene.add_child(newBullet)
 
 func hurt():
 	hurtSFX.play()
@@ -94,7 +107,8 @@ func hurt():
 
 func _on_items_input_manager_apple_heal() -> void:
 	Itemssetter.apples -= 1
-	currentHealth += 10
+	CurrentGameStatus.playerHP += 10
+	currentHealth = CurrentGameStatus.playerHP
 	healthChanged.emit("Heal")
 
 
