@@ -4,7 +4,7 @@ signal healthChanged
 
 const BLADE = preload("res://scenes/blade.tscn")
 const LEMON = preload("res://scenes/bossLemon.tscn")
-const maxHealth = 500
+const maxHealth = 3000
 var healthBar = preload("res://scenes/boss_health_bar.tscn").instantiate()
 var gold = preload("res://scenes/gold_anim.tscn")
 @onready var hurtSquare = $hurtSquare
@@ -12,7 +12,8 @@ var gold = preload("res://scenes/gold_anim.tscn")
 @onready var bossHurtSFX = $bossHurtSFX
 @onready var camera = $"../camShake"
 @onready var bossfight: Node2D = get_parent()
-var currentHealth = CurrentGameStatus.bossGrumbletonHP
+var rocket = preload("res://scenes/rocket.tscn")
+var currentHealth = CurrentGameStatus.bossBaronHP
 var isDead: bool = false
 
 func _ready() -> void:
@@ -37,10 +38,21 @@ func hurt():
 func onTimerTimeout() -> void:
 	if not isDead:
 		print("timer fired")
-		var choice = randi_range(0, 4)
+		var choice = 0
 		
 		if choice == 0:
-			pass
+			rockets()
+
+func rockets():
+	var player = get_tree().get_first_node_in_group("player")
+	for i in range(8):
+		var rocketInstance = rocket.instantiate()
+		rocketInstance.global_position.y = global_position.y
+		rocketInstance.global_position.x = global_position.x - randi_range(-50, 50)
+		rocketInstance.direction = global_position.direction_to(player.global_position)
+		rocketInstance.target = player
+		get_tree().current_scene.add_child(rocketInstance)
+		await get_tree().create_timer(0.5).timeout
 
 
 func death():

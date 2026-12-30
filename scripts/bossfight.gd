@@ -2,6 +2,7 @@ extends Node2D
 @onready var boss1 = preload("res://scenes/bossGrumbleton.tscn")
 @onready var boss2 = preload("res://scenes/bossLemon.tscn")
 @onready var boss3 = preload("res://scenes/bossCupcake.tscn")
+@onready var boss4 = preload("res://scenes/bossBVW.tscn")
 var doneCollectingCoin: bool
 
 func _ready() -> void:
@@ -17,7 +18,11 @@ func _ready() -> void:
 		var boss3_instance = boss3.instantiate()
 		boss3_instance.global_position = Vector2(576.0, 184.0)
 		add_child(boss3_instance)
-	elif CurrentGameStatus.currentBoss > 3:
+	elif CurrentGameStatus.currentBoss == 4:
+		var boss4_instance = boss4.instantiate()
+		boss4_instance.global_position = Vector2(576.0, 184.0)
+		add_child(boss4_instance)
+	elif CurrentGameStatus.currentBoss > 4:
 		var endingText = $"Panel"
 		var tween = create_tween()
 		endingText.modulate.a = 0.0

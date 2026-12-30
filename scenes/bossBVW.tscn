@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6nu1wi3ygfvo"]
 
 [ext_resource type="Script" uid="uid://c0ogxugcejjh" path="res://scripts/boss_bvw.gd" id="1_rc3i2"]
-[ext_resource type="Texture2D" uid="uid://b7ukehgcquckw" path="res://sprites/lordgrumbleton.png" id="2_y73ts"]
+[ext_resource type="Texture2D" uid="uid://b70uecjvlxoht" path="res://sprites/baronvonwhiskers.png" id="2_rc3i2"]
 [ext_resource type="Texture2D" uid="uid://bxj5fjy2r6tx" path="res://sprites/warningbeam.png" id="3_lum5q"]
 [ext_resource type="Script" uid="uid://u6un387krrdu" path="res://scripts/warning_beam.gd" id="4_030fd"]
 [ext_resource type="Texture2D" uid="uid://b0754ejxar4ow" path="res://sprites/hurtsquare.png" id="5_a8cyw"]
@@ -22,14 +22,13 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="bossBaron" type="CharacterBody2D" unique_id=12582126 groups=["boss"]]
-scale = Vector2(1e-05, 1e-05)
 script = ExtResource("1_rc3i2")
 
 [node name="bossSprite" type="Sprite2D" parent="." unique_id=718893992]
 texture_filter = 1
 position = Vector2(0, 5.8181815)
 scale = Vector2(2.7272725, 2.7272725)
-texture = ExtResource("2_y73ts")
+texture = ExtResource("2_rc3i2")
 
 [node name="bossCollision" type="CollisionShape2D" parent="." unique_id=1864400062]
 position = Vector2(0, 5.8181815)
@@ -37,18 +36,18 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_kfxs2")
 
 [node name="Panel" type="Panel" parent="." unique_id=296835573]
-offset_left = -78.545456
+offset_left = -96.0
 offset_top = -110.545456
-offset_right = 75.63635
+offset_right = 104.0
 offset_bottom = -90.181816
 theme_override_styles/panel = SubResource("StyleBoxFlat_xcuk0")
 
 [node name="Label" type="Label" parent="." unique_id=1573836373]
-offset_left = -66.90909
-offset_top = -110.545456
-offset_right = 67.09091
-offset_bottom = -87.545456
-text = "Lord Grumbleton"
+offset_left = -88.0
+offset_top = -112.0
+offset_right = 98.0
+offset_bottom = -89.0
+text = "Mr. Baron Von Whiskers"
 
 [node name="warningBeam" type="Sprite2D" parent="." unique_id=652178320]
 modulate = Color(1, 1, 1, 0.6117647)

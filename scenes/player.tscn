@@ -15,7 +15,7 @@ size = Vector2(32, 32)
 [sub_resource type="CircleShape2D" id="CircleShape2D_xcuk0"]
 radius = 24.0
 
-[node name="player" type="CharacterBody2D" unique_id=38956447]
+[node name="player" type="CharacterBody2D" unique_id=38956447 groups=["player"]]
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=981950942]

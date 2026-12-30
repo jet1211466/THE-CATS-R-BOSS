@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if currentHealth == 0 and not isDead:
+	if currentHealth <= 0 and not isDead:
 		isDead = true
 		death()
 
