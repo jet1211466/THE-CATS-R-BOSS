@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dareqg77vrklc"]
+
+[ext_resource type="Script" uid="uid://2wr7x16xn67a" path="res://scripts/cookie_wand.gd" id="1_m2ogj"]
+[ext_resource type="Texture2D" uid="uid://1tcpswybraf5" path="res://sprites/cookiewand.png" id="1_w64au"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w64au"]
+size = Vector2(20, 93.33333)
+
+[node name="cookieWand" type="Area2D" unique_id=143077352]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(3, 3)
+script = ExtResource("1_m2ogj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=376458275]
+texture = ExtResource("1_w64au")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136508632]
+position = Vector2(0, 6.6666694)
+shape = SubResource("RectangleShape2D_w64au")

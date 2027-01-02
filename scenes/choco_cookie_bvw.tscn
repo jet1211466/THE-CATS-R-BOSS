@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b8vmgyovd3ywr"]
+
+[ext_resource type="Texture2D" uid="uid://uj3g5jrtuppn" path="res://sprites/chocolatecookie.png" id="1_g1xjw"]
+[ext_resource type="Script" uid="uid://cxc2bhsr8ax5b" path="res://scripts/choco_cookie_bvw.gd" id="1_pm3mt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cv68g"]
+size = Vector2(48, 48)
+
+[node name="chocoCookieBVW" type="Area2D" unique_id=175298927]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_pm3mt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1580761398]
+texture = ExtResource("1_g1xjw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=41079276]
+shape = SubResource("RectangleShape2D_cv68g")
+
+[node name="Timer" type="Timer" parent="." unique_id=930884616]
+one_shot = true
+autostart = true
